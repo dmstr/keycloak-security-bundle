@@ -8,7 +8,7 @@ Steps for the releases that need action. All other changes are listed in the [CH
 
 ## 0.4.x to the next release
 
-The defaults of `za:auth:token` point at Keycloak's built-in realm and client: `--realm-url` defaults to `http://keycloak:8080/realms/master` and `--client-id` to `admin-cli`. Scripts that relied on the old defaults pass both options explicitly:
+The defaults of `za:auth:token` point at Keycloak's built-in realm and client: `--realm-url` defaults to `http://keycloak:8080/realms/master` and `--client-id` to `admin-cli`. Applications that defined the service themselves and relied on its former project-specific defaults pass the realm URL and client id of their own Keycloak explicitly:
 
 ```bash
 bin/console za:auth:token --realm-url=https://kc.example.com/realms/acme --client-id=my-client -u alice

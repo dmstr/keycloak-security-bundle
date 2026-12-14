@@ -11,7 +11,7 @@ The root key is `dmstr_keycloak_security`. Both keys are optional; without them 
 | Key | Default | Effect |
 |---|---|---|
 | `realm_url` | `null` | Keycloak realm URL, which is the OIDC issuer, e.g. `https://kc.example.com/realms/acme`. Setting it registers the [protected resource metadata](protected-resource-metadata.md) controller and the 401 listener. An empty string counts as unset. |
-| `resource` | `null` | RFC 9728 resource identifier of the API. `null` uses the scheme and host of each request. Has no effect without `realm_url`. |
+| `resource` | `null` | RFC 9728 resource identifier of the API. `null` uses the scheme and host of each request. An empty string is used as is; leave the key out (or set it to `~`) to fall back to the request host. Has no effect without `realm_url`. |
 
 ```yaml
 # config/packages/dmstr_keycloak_security.yaml
@@ -49,6 +49,8 @@ lexik_jwt_authentication:
         signature_algorithm: RS256
     user_id_claim: sub
 ```
+
+The admin console shows the public key as bare base64 without PEM armour, and Lexik uses a value that is not a file path as the key itself, so a pasted console value does not verify. Save the key as a PEM file, wrapped in `-----BEGIN PUBLIC KEY-----` and `-----END PUBLIC KEY-----`, and point `JWT_PUBLIC_KEY` to that file.
 
 The firewall uses Lexik's `jwt` authenticator with the bundle's provider. The service id is the class name:
 

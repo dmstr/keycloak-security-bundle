@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- **BREAKING:** `za:auth:token` defaults to Keycloak's built-in realm and client, `--realm-url=http://keycloak:8080/realms/master` and `--client-id=admin-cli`, instead of a project-specific realm and client. Pass both options to keep the previous target, see [docs/upgrading.md](docs/upgrading.md).
+- **BREAKING:** `za:auth:token` defaults to Keycloak's built-in realm and client, `--realm-url=http://keycloak:8080/realms/master` and `--client-id=admin-cli`, instead of a project-specific realm and client. Applications that relied on the former defaults pass the realm URL and client id of their own Keycloak explicitly, see [docs/upgrading.md](docs/upgrading.md).
 - README restructured into Introduction, Installation, Configuration, Usage and Features; the details moved to `docs/` (configuration, user and roles, test authenticator, protected resource metadata, console commands, upgrading, development).
 - The package description names the test authenticator and the protected resource metadata endpoint.
 

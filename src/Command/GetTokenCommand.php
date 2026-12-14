@@ -33,7 +33,7 @@ class GetTokenCommand extends Command
                 'username',
                 'u',
                 InputOption::VALUE_REQUIRED,
-                'Keycloak username (e.g. za7-admin, za7-user). Prompted if omitted.'
+                'Keycloak username. Prompted if omitted.'
             )
             ->addOption(
                 'password',
@@ -45,15 +45,15 @@ class GetTokenCommand extends Command
                 'realm-url',
                 null,
                 InputOption::VALUE_REQUIRED,
-                'Keycloak realm URL (without trailing slash). Defaults to internal docker host.',
-                'http://keycloak:8080/realms/herzog'
+                'Keycloak realm URL (without trailing slash).',
+                'http://keycloak:8080/realms/master'
             )
             ->addOption(
                 'client-id',
                 'c',
                 InputOption::VALUE_REQUIRED,
                 'Keycloak client ID (public client, directAccessGrantsEnabled=true).',
-                'za7'
+                'admin-cli'
             )
             ->addOption(
                 'format',

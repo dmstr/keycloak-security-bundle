@@ -9,6 +9,9 @@ services:
     Dmstr\KeycloakSecurity\Security\KeycloakUserProvider:
         public: true
 
+    # Console command za:auth:token; autoconfiguration tags it via #[AsCommand].
+    Dmstr\KeycloakSecurity\Command\GetTokenCommand: ~
+
 # TestAuthenticator exists in the `test` environment only. A
 # `custom_authenticators` reference from `dev` or `prod` fails at compile time
 # with a ServiceNotFoundException instead of authenticating everyone as admin.

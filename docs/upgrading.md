@@ -15,3 +15,13 @@ bin/console za:auth:token --realm-url=https://kc.example.com/realms/acme --clien
 ```
 
 The command was not registered as a service before this release, so only applications that defined the service themselves are affected.
+
+## 0.3.x to 0.4.0
+
+`TestAuthenticator` is registered only in the `test` environment. An application that references it in `dev` or `prod` fails at container compile time with `ServiceNotFoundException`. Move the `custom_authenticators` entry under `when@test`, see [test-authenticator.md](test-authenticator.md).
+
+## 0.1.x to 0.2.0
+
+PHP >= 8.4 is required.
+
+See also: [console-commands.md](console-commands.md), [test-authenticator.md](test-authenticator.md)

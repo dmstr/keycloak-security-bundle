@@ -6,6 +6,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **BREAKING:** `za:auth:token` defaults to Keycloak's built-in realm and client, `--realm-url=http://keycloak:8080/realms/master` and `--client-id=admin-cli`, instead of a project-specific realm and client. Applications that relied on the former defaults pass the realm URL and client id of their own Keycloak explicitly, see [docs/upgrading.md](docs/upgrading.md).
+- README restructured into Introduction, Installation, Configuration, Usage and Features; the details moved to `docs/` (configuration, user and roles, test authenticator, protected resource metadata, console commands, upgrading, development).
+- The package description names the test authenticator and the protected resource metadata endpoint.
+
+### Fixed
+
+- The console command `za:auth:token` is registered as a service. It was never defined in `config/services.yaml`, so it did not exist in applications. The README called it `app:auth:token`; its name is `za:auth:token`.
+- `symfony/console` and `symfony/http-client` are runtime requirements of the command; neither was required.
+
+### Added
+
+- `LICENSE` file (MIT, as declared in `composer.json`).
+
 ## [0.4.0] - 2026-10-27
 
 ### Added
@@ -43,6 +60,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Initial release: `KeycloakUser`, `KeycloakUserProvider`, `TestAuthenticator` and the `app:auth:token` CLI command.
 
+[Unreleased]: https://github.com/dmstr/keycloak-security-bundle/compare/0.4.0...HEAD
 [0.4.0]: https://github.com/dmstr/keycloak-security-bundle/compare/0.3.0...0.4.0
 [0.3.0]: https://github.com/dmstr/keycloak-security-bundle/compare/0.2.0...0.3.0
 [0.2.0]: https://github.com/dmstr/keycloak-security-bundle/compare/0.1.0...0.2.0

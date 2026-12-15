@@ -15,14 +15,7 @@ packages are public and English-only.
 
 ## Testing
 
-PHPUnit (^12). Run locally with the bundled CLI-only Docker Compose
-(no host PHP required):
-
-    docker compose run --rm php
-
-This installs dependencies and runs `vendor/bin/phpunit`. The same runs in CI
-via `.github/workflows/tests.yml`. Both the compose runner and CI run on
-PHP 8.5, while the package itself still supports PHP 8.4.
+See [docs/development.md](docs/development.md).
 
 ## Requirements
 

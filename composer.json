@@ -1,6 +1,6 @@
 {
     "name": "dmstr/keycloak-security-bundle",
-    "description": "Keycloak-backed Symfony Security: KeycloakUser + KeycloakUserProvider for JWT-authenticated users managed in Keycloak, plus a CLI for token retrieval.",
+    "description": "Keycloak users for Symfony Security on LexikJWTAuthenticationBundle: a payload-aware user provider that maps realm roles to ROLE_*, a header-driven test authenticator, RFC 9728 protected resource metadata and a CLI token fetcher.",
     "type": "symfony-bundle",
     "license": "MIT",
     "authors": [
@@ -11,7 +11,9 @@
     ],
     "require": {
         "php": ">=8.4",
+        "symfony/console": "^7.0",
         "symfony/framework-bundle": "^7.0",
+        "symfony/http-client": "^7.0",
         "symfony/security-bundle": "^7.0",
         "lexik/jwt-authentication-bundle": "^3.0"
     },
